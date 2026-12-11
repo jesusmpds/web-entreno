@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rutina para empezar</title>
-<meta name="claude:search" content="Rutina de gimnasio para principiantes, de tres días por semana con máquinas y ejercicios sencillos. Marcas cada serie con un círculo, anotas el peso y las reps, y la app te dice cuándo subir. Tiene avance por semana, guía de uso y exportación del registro.">
+<meta name="claude:search" content="Rutina de gimnasio para principiantes, con los siete días de la semana para elegir y ejercicios sencillos en máquinas y ejercicios sencillos. Marcas cada serie con un círculo, anotas el peso y las reps, y la app te dice cuándo subir. Tiene avance por semana, guía de uso y exportación del registro.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mi rutina">
 <meta name="mobile-web-app-capable" content="yes">
@@ -45,8 +45,7 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px 120px}
 
-.d0{--day:var(--rosa)} .d1{--day:var(--coral)} .d2{--day:var(--durazno);--on-day:#1E3140}
-.d3{--day:var(--frambuesa)} .d4{--day:var(--dorado);--on-day:#1E3140}
+.d0,.d3,.d6{--day:var(--rosa)} .d1,.d4{--day:var(--coral)} .d2,.d5{--day:var(--durazno);--on-day:#1E3140}
 
 header.top{padding:20px 0 8px}
 .weekline{display:flex;align-items:center;gap:12px}
@@ -58,8 +57,9 @@ header.top{padding:20px 0 8px}
 .phase{margin:6px 0 0;color:var(--muted)}
 .phase strong{color:var(--ink);font-weight:600}
 
-.days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 4px}
-.day{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 0 6px;font-family:var(--f-head);font-weight:600;font-size:18px;position:relative}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:16px 0 4px}
+.day{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 0 6px;font-family:var(--f-head);font-weight:600;font-size:17px;position:relative;min-width:0}
+.day .bar{margin:6px 6px 0}
 .day .bar{display:block;height:4px;margin:6px 10px 0;border-radius:2px;background:var(--line);overflow:hidden}
 .day .bar i{display:block;height:100%;background:var(--day);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 25%,transparent)}
 .day[aria-selected="true"]{background:var(--day);color:var(--on-day);border-color:var(--day)}
@@ -67,7 +67,7 @@ header.top{padding:20px 0 8px}
 .day[aria-selected="true"] .bar i{background:var(--on-day);box-shadow:none}
 
 .dayhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:18px 0 10px}
-.dayhead h2{font-family:var(--f-head);font-size:28px;margin:0;font-weight:700;line-height:1.1}
+.dayhead h2{font-family:var(--f-head);font-size:26px;margin:0;font-weight:700;line-height:1.1}
 .dayhead span{color:var(--muted);font-size:15px;white-space:nowrap}
 
 .ex{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--day);border-radius:12px;padding:14px 14px 12px;margin-bottom:10px}
@@ -109,11 +109,11 @@ nav.tabs button[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 v
 .prose ul{padding-left:20px;margin:0}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
 table.weeks{width:100%;border-collapse:collapse}
-table.weeks td,table.weeks th{padding:8px 4px;text-align:center;border-bottom:1px solid var(--line);font-size:14px}
+table.weeks td,table.weeks th{padding:8px 2px;text-align:center;border-bottom:1px solid var(--line);font-size:14px}
 table.weeks th{color:var(--muted);font-weight:500}
 table.weeks td:first-child,table.weeks th:first-child{text-align:left}
 table.weeks button{border:0;background:none;padding:0;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.pct{display:inline-block;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);vertical-align:middle}
+.pct{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);vertical-align:middle}
 .btn{display:block;width:100%;border:0;border-radius:10px;padding:13px 16px;font-weight:600;background:var(--ink);color:var(--bg);margin-top:10px}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 textarea{width:100%;min-height:160px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:10px;font:14px/1.4 var(--f-body);margin-top:10px}
@@ -146,14 +146,22 @@ const PHASE = [
   {rir:"Esfuerzo medio alto.", txt:"Termina cada serie sintiendo que podrías hacer 2 más."},
   {rir:"Semana suave.", txt:"Menos series y un poco menos de peso, para recuperar."}
 ];
+// Los 7 días están disponibles: va los días que pueda. Cada día toca una rutina (A, B o C),
+// así dos días seguidos casi nunca repiten la misma. Todas son de cuerpo completo.
+const WNAMES = ["Rutina A", "Rutina B", "Rutina C"];
 const DAYS = [
-  {short:"Lun", name:"Lunes", title:"Cuerpo completo A"},
-  {short:"Mié", name:"Miércoles", title:"Cuerpo completo B"},
-  {short:"Vie", name:"Viernes", title:"Cuerpo completo C"}
+  {short:"Lun", name:"Lunes", w:0},
+  {short:"Mar", name:"Martes", w:1},
+  {short:"Mié", name:"Miércoles", w:2},
+  {short:"Jue", name:"Jueves", w:0},
+  {short:"Vie", name:"Viernes", w:1},
+  {short:"Sáb", name:"Sábado", w:2},
+  {short:"Dom", name:"Domingo", w:0}
 ];
+DAYS.forEach(d => { d.title = `${d.name}: ${WNAMES[d.w]}, cuerpo completo`; });
 // type: acc (doble progresión), rounds (sin peso), cardio
 // En las semanas 1 y 2 se hacen 2 series de todo. Desde la semana 3, las que dice cada ejercicio.
-const R = [
+const W = [
  [
   {id:"pr", name:"Prensa de piernas", type:"acc", sets:3, lo:10, hi:15, note:"Pies a lo ancho de la cadera. Baja hasta donde estés cómoda, sin despegar la espalda baja del respaldo."},
   {id:"lat", name:"Jalón al pecho", type:"acc", sets:3, lo:10, hi:15, note:"Lleva la barra hacia el pecho, nunca detrás de la nuca."},
@@ -177,8 +185,9 @@ const R = [
   {id:"tm", name:"Caminadora o bicicleta", type:"cardio", desc:"10 a 15 min a gusto"}
  ]
 ];
+const R = DAYS.map(d => W[d.w]);
 // Ejercicios quitados del plan. Solo sirven para que su registro siga saliendo en el CSV.
-const OLD = [[],[],[]];
+const OLD = DAYS.map(() => []);
 
 /* ---------- Helpers ---------- */
 const $ = s => document.querySelector(s);
@@ -201,6 +210,7 @@ try {
   if (raw) { const p = JSON.parse(raw); if (p && p.S) S = p.S; if (p && p.UI) UI = Object.assign(UI, p.UI); }
 } catch (e) {}
 UI.view = "rutina";
+UI.day = (new Date().getDay() + 6) % 7; // abre en el día de hoy
 if (!S.entries) S.entries = {};
 function persist(){ try { localStorage.setItem(LS, JSON.stringify({S, UI})); } catch (e) {} }
 
@@ -390,7 +400,8 @@ function progressHTML(){
 function guideHTML(){
   return `<div class="prose">
     <h2>Cómo usarla</h2>
-    <p>Vas al gimnasio 3 días por semana: lunes, miércoles y viernes. Si no puedes esos días, cualquier día sirve, con un día de descanso entre medio.</p>
+    <p>Ve al gimnasio los días que puedas. La app abre en el día de hoy y te muestra qué rutina toca. Si entrenas otro día, tócalo arriba.</p>
+    <p>Hay 3 rutinas (A, B y C) repartidas en la semana, todas de cuerpo completo. No hace falta ir todos los días: con 2 o 3 por semana ya avanzas. Si puedes, deja un día de descanso entre medio.</p>
     <p>Elige la semana arriba y el día. Toca un círculo cuando terminas una serie. Anota el peso y las reps de la última serie.</p>
     <p>"3 series de 10 a 15 reps" quiere decir 3 series. En cada una haces entre 10 y 15 repeticiones. No son kilos.</p>
     <p>Cada ejercicio te dice el peso de hoy, según lo que anotaste la semana anterior. Al tocar el primer círculo, la app llena el peso sola. Si usaste otro peso, cámbialo.</p>

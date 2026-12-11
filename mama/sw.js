@@ -1,5 +1,5 @@
 // Cambia VERSION cada vez que publiques cambios en estos archivos.
-const VERSION = "v5";
+const VERSION = "v6";
 const CORE = "inicio-core-" + VERSION;
 const FONTS = "inicio-fonts";
 const FILES = [
